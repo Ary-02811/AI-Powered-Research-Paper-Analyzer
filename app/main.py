@@ -1,3 +1,10 @@
+﻿import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import streamlit as st
 
@@ -414,7 +421,7 @@ with st.sidebar:
                 )
 
                 st.caption(
-                    f"{len(document['pages'])} pages · "
+                    f"{len(document['pages'])} pages Â· "
                     f"{len(document['chunks'])} chunks"
                 )
 
@@ -437,7 +444,7 @@ with st.sidebar:
             Hybrid Retrieval
         </div>
         <div style="color:#8999A9;font-size:0.75rem;margin-top:5px;">
-            Semantic search · BM25 · Reranking
+            Semantic search Â· BM25 Â· Reranking
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -447,7 +454,7 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    st.caption("RESEARCH PAPER ANALYZER · LOCAL WORKSPACE")
+    st.caption("RESEARCH PAPER ANALYZER Â· LOCAL WORKSPACE")
 
 
 # =========================================================
@@ -566,7 +573,7 @@ if st.session_state.document_data:
                             for chunk in result["retrieved_chunks"]:
 
                                 st.markdown(
-                                    f"**{chunk['source']} · "
+                                    f"**{chunk['source']} Â· "
                                     f"Page {chunk['page_number']}**"
                                 )
 
@@ -885,7 +892,7 @@ if st.session_state.document_data:
                     )
 
                     st.caption(
-                        f"{paper['total_chunks']} chunks · "
+                        f"{paper['total_chunks']} chunks Â· "
                         f"{paper['total_batches']} batches"
                     )
 
@@ -953,6 +960,7 @@ else:
 
 st.markdown("""
 <div class="app-footer">
-    RESEARCH PAPER ANALYZER · AI-POWERED ACADEMIC RESEARCH WORKSPACE
+    RESEARCH PAPER ANALYZER Â· AI-POWERED ACADEMIC RESEARCH WORKSPACE
 </div>
 """, unsafe_allow_html=True)
+
