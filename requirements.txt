@@ -1,0 +1,21 @@
+
+# Research Paper Analyzer - Python Dependencies
+# Tested with Python 3.11
+
+# Application interface
+streamlit==1.68.0
+
+# PDF processing and OCR
+PyMuPDF==2.2
+Pillow==13.0.0
+pytesseract==0.3.13
+
+# Environment configuration
+python-dotenv==1.2.4
+
+# Embeddings and numerical computation
+sentence-transformers==4.1.0
+numpy==2.4.6
+
+# Gemini LLM integration
+langchain-google-genai==4.6.0
