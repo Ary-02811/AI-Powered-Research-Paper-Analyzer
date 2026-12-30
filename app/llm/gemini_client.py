@@ -1,15 +1,42 @@
 
 import os
 
+import streamlit as st
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 
+# Load local environment variables.
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-
 MODEL_NAME = "gemini-3.5-flash-lite"
+
+
+def get_api_key():
+    """
+    Retrieve the Gemini API key.
+
+    Priority:
+    1. Environment variable / local .env file.
+    2. Streamlit Cloud Secrets.
+    """
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if api_key:
+        return api_key
+
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY")
+        if api_key:
+            return api_key
+    except Exception:
+        pass
+
+    raise ValueError(
+        "GEMINI_API_KEY not found. "
+        "Configure it in your .env file or Streamlit Secrets."
+    )
 
 
 def get_gemini_model():
@@ -17,14 +44,11 @@ def get_gemini_model():
     Initialize and return the Gemini language model.
     """
 
-    if not API_KEY:
-        raise ValueError(
-            "GEMINI_API_KEY not found. Check your .env file."
-        )
+    api_key = get_api_key()
 
     return ChatGoogleGenerativeAI(
         model=MODEL_NAME,
-        api_key=API_KEY,
+        api_key=api_key,
         max_output_tokens=2048
     )
 

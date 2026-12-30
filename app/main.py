@@ -76,12 +76,17 @@ p, label, span {
 /* Header */
 
 .app-eyebrow {
+    display: block;
     color: #78A9D4;
     font-size: 0.75rem;
     font-weight: 700;
+    line-height: 1.6;
     letter-spacing: 2px;
     text-transform: uppercase;
+    padding-top: 0.2rem;
+    padding-bottom: 0.15rem;
     margin-bottom: 0.5rem;
+    overflow: visible;
 }
 
 .app-title {

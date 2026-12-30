@@ -1,4 +1,6 @@
 
+import os
+import shutil
 import pymupdf
 import pytesseract
 
@@ -6,10 +8,23 @@ from PIL import Image
 from io import BytesIO
 
 
-# Tesseract executable location on Windows.
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# Automatically locate Tesseract on Windows or Linux.
+tesseract_path = (
+    os.getenv("TESSERACT_CMD")
+    or shutil.which("tesseract")
 )
+
+# Windows fallback for the existing local installation.
+if not tesseract_path and os.name == "nt":
+    windows_path = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+
+    if os.path.isfile(windows_path):
+        tesseract_path = windows_path
+
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
 
 def extract_text_with_ocr(page) -> str:
@@ -17,14 +32,13 @@ def extract_text_with_ocr(page) -> str:
     Extract text from a scanned or image-based PDF page.
 
     Uses a faster OCR approach:
-    1. Render at 200 DPI.
+    1. Render at 300 DPI.
     2. Crop unnecessary white margins.
     3. Enlarge small content regions.
     4. Try the original orientation first.
     5. Try other orientations only when necessary.
     """
 
-    # Render PDF page at 200 DPI.
     pix = page.get_pixmap(dpi=300, alpha=False)
 
     image = Image.open(
